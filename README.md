@@ -169,17 +169,21 @@ Every kernel change had to pass parity checks against stock `mlx-lm` `bfloat16` 
 
 ## Quick Start
 
-### 1. Download CellGemma weights (read-only)
+### 1. Clone and install `cellgemma-mlx-tuned`
+
+```bash
+git clone https://github.com/chrispatil/cellgemma-mlx-tuned.git
+cd cellgemma-mlx-tuned
+uv sync --extra dev
+uv run pytest   # portable pure-CPU unit tests (no weights needed)
+```
+
+*(To install directly into an existing `uv` project instead of cloning: `uv pip install git+https://github.com/chrispatil/cellgemma-mlx-tuned.git`.)*
+
+### 2. Download CellGemma weights (read-only)
 
 ```bash
 hf download google/cellgemma-e4b --local-dir ./weights/cellgemma-e4b
-```
-
-### 2. Install `cellgemma-mlx-tuned`
-
-```bash
-uv sync --extra dev
-uv run pytest   # portable pure-CPU unit tests (no weights needed)
 ```
 
 ### 3. Run the CLI quickstart
