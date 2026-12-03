@@ -1,0 +1,88 @@
+{
+  "power": "Now drawing from 'AC Power'",
+  "prefill_sweep": {
+    "chunk_1024": {
+      "median_s": 1.681,
+      "tok_per_s": 2455.5,
+      "k22_max_diff": 0.02429,
+      "k23_max_diff": 0.0293
+    },
+    "chunk_2048_stock": {
+      "median_s": 1.695,
+      "tok_per_s": 2434.5,
+      "k22_max_diff": 0.0,
+      "k23_max_diff": 0.0
+    },
+    "chunk_2048_natwin": {
+      "median_s": 1.652,
+      "tok_per_s": 2498.0,
+      "k22_max_diff": 0.04546,
+      "k23_max_diff": 0.03418
+    },
+    "chunk_2064_balanced": {
+      "error": "operands could not be broadcast together with shapes (1,2,2574,256) (1,2,542,256) "
+    },
+    "chunk_2064_natwin": {
+      "error": "operands could not be broadcast together with shapes (1,2,2574,256) (1,2,542,256) "
+    },
+    "chunk_4128_single": {
+      "error": "operands could not be broadcast together with shapes (1,2,4127,256) (1,2,542,256) "
+    },
+    "chunk_4128_natwin": {
+      "error": "operands could not be broadcast together with shapes (1,2,4127,256) (1,2,542,256) "
+    }
+  },
+  "high_batch_curve": {
+    "16": {
+      "ms_per_step": 39.36,
+      "agg_tok_per_s": 406.5
+    },
+    "20": {
+      "ms_per_step": 43.05,
+      "agg_tok_per_s": 464.6
+    },
+    "24": {
+      "ms_per_step": 45.61,
+      "agg_tok_per_s": 526.2
+    },
+    "28": {
+      "ms_per_step": 48.93,
+      "agg_tok_per_s": 572.2
+    },
+    "32": {
+      "ms_per_step": 51.23,
+      "agg_tok_per_s": 624.6
+    }
+  },
+  "b10_l2_breakdown": {
+    "total_tok": 5120,
+    "passes": 256,
+    "accept_rate": 1.0,
+    "wall_s_e2e": 17.31,
+    "e2e_agg_tps": 295.8,
+    "est_decode_ms_per_pass": 60.93,
+    "est_decode_only_agg_tps": 328.3
+  },
+  "high_batch_s1_compact": {
+    "20": {
+      "ms_per_step": 38.38,
+      "agg_tok_per_s": 521.1
+    },
+    "24": {
+      "ms_per_step": 40.81,
+      "agg_tok_per_s": 588.1
+    },
+    "32": {
+      "ms_per_step": 46.66,
+      "agg_tok_per_s": 685.8
+    }
+  },
+  "workload2_screening_24x256": {
+    "total_prompts": 24,
+    "total_generated_tokens": 6144,
+    "wall_s_incl_24_prefills": 68.12,
+    "end_to_end_gen_tok_per_s": 90.2,
+    "decode_steps": 256,
+    "mean_active_slots": 24.0
+  }
+}

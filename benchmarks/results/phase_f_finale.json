@@ -1,0 +1,30 @@
+{
+  "power": "Now drawing from 'AC Power'",
+  "b16_l2_1024_lossless": {
+    "total_tokens": 16384,
+    "passes": 512,
+    "accept_rate": 1.0,
+    "wall_s": 33.17,
+    "e2e_agg_tps": 494.0,
+    "est_decode_only_tps": 520.0,
+    "unique_seqs": 16
+  },
+  "b16_l2_1024_s1_compact": {
+    "total_tokens": 16384,
+    "passes": 512,
+    "accept_rate": 1.0,
+    "wall_s": 28.64,
+    "e2e_agg_tps": 572.0,
+    "est_decode_only_tps": 607.2,
+    "unique_seqs": 16
+  },
+  "workload2_b32_256": {
+    "total_prompts": 32,
+    "total_generated_tokens": 8192,
+    "wall_s_incl_32_prefills": 80.71,
+    "e2e_gen_tps": 101.5,
+    "est_decode_only_tps": 335.9,
+    "decode_steps": 256,
+    "mean_active_slots": 32.0
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "power": "Now drawing from 'AC Power'",
+  "parity": {
+    "pano_window_700_B1": {
+      "lane_sym_bit_exact": true,
+      "num_positions": 15,
+      "vocab_size": 282240,
+      "bit_exact": false,
+      "max_abs_diff": 0.625,
+      "mean_abs_diff": 0.012324756011366844,
+      "top64_max_abs_diff": 0.625,
+      "max_rel_l2": 0.0022891410626471043,
+      "mean_kl": 0.0005377648631110787,
+      "max_kl": 0.0019922496285289526,
+      "max_tv": 0.029577098786830902,
+      "kl_drift_slope": 3.0912136722786424e-05,
+      "top1_agree_rate": 1.0,
+      "high_margin_top1_flips": 0,
+      "max_flipped_margin": 0.0,
+      "top64_jaccard_min": 0.9393939393939394,
+      "top64_exact_set_rate": 0.13333333333333333
+    },
+    "pano_window_700_B10": {
+      "lane_sym_bit_exact": true,
+      "num_positions": 15,
+      "vocab_size": 282240,
+      "bit_exact": false,
+      "max_abs_diff": 0.5,
+      "mean_abs_diff": 0.010139728896319866,
+      "top64_max_abs_diff": 0.375,
+      "max_rel_l2": 0.0029692486859858036,
+      "mean_kl": 0.0006844868767075241,
+      "max_kl": 0.0023722259793430567,
+      "max_tv": 0.031355682760477066,
+      "kl_drift_slope": -2.1475568369889158e-05,
+      "top1_agree_rate": 0.9333333333333333,
+      "high_margin_top1_flips": 0,
+      "max_flipped_margin": 0.0,
+      "top64_jaccard_min": 0.9104477611940298,
+      "top64_exact_set_rate": 0.2
+    },
+    "panobinostat_tahoe_B1": {
+      "lane_sym_bit_exact": true,
+      "num_positions": 15,
+      "vocab_size": 282240,
+      "bit_exact": false,
+      "max_abs_diff": 0.8125,
+      "mean_abs_diff": 0.015371480956673622,
+      "top64_max_abs_diff": 0.5,
+      "max_rel_l2": 0.004912566393613815,
+      "mean_kl": 0.000904506363440305,
+      "max_kl": 0.0038384844083338976,
+      "max_tv": 0.039620473980903625,
+      "kl_drift_slope": -3.9152900919655806e-05,
+      "top1_agree_rate": 1.0,
+      "high_margin_top1_flips": 0,
+      "max_flipped_margin": 0.0,
+      "top64_jaccard_min": 0.9104477611940298,
+      "top64_exact_set_rate": 0.26666666666666666
+    },
+    "panobinostat_tahoe_B10": {
+      "lane_sym_bit_exact": true,
+      "num_positions": 15,
+      "vocab_size": 282240,
+      "bit_exact": false,
+      "max_abs_diff": 0.8125,
+      "mean_abs_diff": 0.011836177669465542,
+      "top64_max_abs_diff": 0.5,
+      "max_rel_l2": 0.003961974289268255,
+      "mean_kl": 0.0008576406980864704,
+      "max_kl": 0.003846741747111082,
+      "max_tv": 0.03965974599123001,
+      "kl_drift_slope": -2.569146335383488e-05,
+      "top1_agree_rate": 1.0,
+      "high_margin_top1_flips": 0,
+      "max_flipped_margin": 0.0,
+      "top64_jaccard_min": 0.8823529411764706,
+      "top64_exact_set_rate": 0.3333333333333333
+    }
+  },
+  "b1_l2_abab": {
+    "name_a": "old_b1_l2",
+    "name_b": "ring_l2_b1",
+    "trials": 5,
+    "a_tok_per_s": [
+      59.34,
+      59.57,
+      59.48,
+      59.37,
+      59.37
+    ],
+    "b_tok_per_s": [
+      47.33,
+      47.22,
+      47.3,
+      47.29,
+      47.2
+    ],
+    "ratios_b_over_a": [
+      0.7977,
+      0.7928,
+      0.7952,
+      0.7966,
+      0.7951
+    ],
+    "mean_ratio": 0.7955,
+    "se_ratio": 0.0008,
+    "a_median_tps": 59.37,
+    "b_median_tps": 47.29
+  },
+  "w1_b10_l2_512_abab": {
+    "name_a": "old_w1_b10_l2_512",
+    "name_b": "ring_l2_w1_b10_512",
+    "trials": 3,
+    "a_tok_per_s": [
+      290.22,
+      296.81,
+      296.87
+    ],
+    "b_tok_per_s": [
+      320.75,
+      324.46,
+      326.82
+    ],
+    "ratios_b_over_a": [
+      1.1052,
+      1.0932,
+      1.1009
+    ],
+    "mean_ratio": 1.0997,
+    "se_ratio": 0.0035,
+    "a_median_tps": 296.81,
+    "b_median_tps": 324.46
+  },
+  "w1_b10_l2_1024_lossless": {
+    "total_tokens": 10240,
+    "passes": 512,
+    "accept_rate": 1.0,
+    "wall_s": 29.89,
+    "e2e_agg_tps": 342.5,
+    "est_decode_only_tps": 362.7,
+    "unique_seqs": 10
+  },
+  "w1_b10_l2_1024_s1_compact": {
+    "total_tokens": 10240,
+    "passes": 512,
+    "accept_rate": 1.0,
+    "wall_s": 26.51,
+    "e2e_agg_tps": 386.2,
+    "est_decode_only_tps": 412.0,
+    "unique_seqs": 10
+  }
+}

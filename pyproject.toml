@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cellgemma-mlx-tuned"
+version = "1.0.0"
+description = "Correctness-gated MLX and Metal kernel acceleration for Google DeepMind's CellGemma (google/cellgemma-e4b) on Apple Silicon"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "mlx==0.32.5",
+    "mlx-lm==0.32.2",
+    "safetensors>=0.5",
+    "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cellgemma_mlx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

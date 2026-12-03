@@ -1,0 +1,7 @@
+.venv/
+weights/
+__pycache__/
+.pytest_cache/
+*.npz
+*.npy
+.DS_Store

@@ -1,0 +1,17 @@
+track	regime	candidate	parity_gate	metric_unit	stock_baseline	candidate_value	speedup_vs_baseline	decision	notes
+P4	B=1 L=1 greedy	FusedGemma4Model (gate_up + qkv + 24L PLE prefill)	BIT-EXACT (0.0 diff)	tok/s	32.68	33.00	1.01x	KEEP	Bit-exact B=1 & B=10 class ref
+P3	Sampler standalone	sampler_metal.py (2-stage Metal softcap+top65+logZ+mass)	Bit-exact 50001/50001	ms (B=1..16)	1.71-4.24	0.70-1.35 (0.17-0.22 greedy)	2.42-3.14x (10-19x greedy)	KEEP	Eliminates 282K mx.sort; top_p-gated per-row fallback
+P2	B=1 L=2 greedy	Adaptive L=2 Sign-Speculative + Fused + sampler_metal	0 hi-flips; 100% accept	tok/s	32.68	60.76	1.86x	KEEP	Smashes 42.6 tok/s B=1 BW ceiling (2.000 tok/pass)
+P2	B=1 L=2 T=0.7	Adaptive L=2 Sign-Speculative + Fused + sampler_metal	Lossless exact T=0.7	tok/s	32.08	58.24	1.82x	KEEP	1.8075x ± 0.0013 vs Fused L=1
+C2	B=1 L=1/L=2	F1+F2 Metal micro-fusions (640x4 norm + QKV RoPE)	BIT-EXACT (69/69)	tok/s	32.83 / 60.31	32.22 / 59.17	0.98x	REVERT	Uncompiled metal_kernel wrapper overhead (-2%); kept off by default
+C5	B=1..24 L=1	CompiledGemma4Decoder (monolithic mx.compile + slice_update)	0 hi-flips; 1 trace	agg tok/s	32.6 / 280 / 523	25.7 / 235 / 461	0.79-0.88x	REVERT	slice_update copies full KV buffers every step
+C3-v1	42L B=16/20/24	thin_gemm v1 (8x8 FP32 simdgroup_matrix)	25/25 shapes pass	agg tok/s	245.8 / 283.2 / 329.5	374.4 / 409.6 / 498.2	1.45-1.52x	SUPERSEDED	Smashed MLX M=16 Steel GEMM cliff
+C3-v2	42L B=15..32	thin_gemm v2 (BN=16 down, BN=32 gate_up, vec4, branchless M)	All shapes + B-invar	agg tok/s	241.9 / 323.0 (B=16/24)	406.5 / 526.2 / 624.6 (B=16/24/32)	1.56-1.58x (19.5x B=1)	KEEP	M>=12 dispatch; 361 GB/s lm_head, 232 GB/s gate_up
+C3-v3	42L B=16..32	thin_gemm v3 (BK=64 TG staging + native BF16 + 8x split-K)	45/45 shapes pass	agg tok/s	412.9 / 524.3 / 625.8	351.0 / 451.6 / 510.2	0.82-0.86x	REVERT	TG barriers stall memory pipeline vs v2 register streaming
+P5a	W1 B=10 L=1	SharedPrefix Cascade FlashDecoding (head_dim=512)	150/150; 0 hi-flips	agg tok/s (512t)	215.2 (copied)	219.4 (cascade)	1.004x (-630MB RAM)	KEEP	Zero-copy shared prefix; best for L=1 shared repeats
+E2	W1 B=10 L=2	RingL2Cache + l2_spec_attn + thin_gemm v2 + sampler_metal	80/80; 0 hi-flips	agg tok/s (10x1024)	30.4 (10x stock seq)	342.5 e2e (362.7 dec)	11.25x wall-clock	KEEP	10,240 T=0.7 tok in 29.89s (vs 336s stock); 100% accept
+F	W1 B=16 L=2	RingL2Cache + l2_spec_attn + thin_gemm v2 (M=32)	0 hi-flips; 16/16 uniq	agg tok/s (16x1024)	30.4 (16x stock seq)	494.0 e2e (520.0 dec)	16.2x wall-clock	KEEP	16,384 T=0.7 tok in 33.17s (vs 538s stock); 100% accept
+P6	W2 B=32 screen	FixedSlotKVCache + slot_attn + thin_gemm v2 (32x256)	14/14 + 17/17 + e2e	agg tok/s (32x256)	~26.3 e2e (32x seq)	101.5 e2e (~336 dec)	3.86x e2e (10.5x dec)	KEEP	Zero-copy slot recycling; 8-12x e2e at 1k-2k outputs
+Prefill	4,128 tok	24L PLE-sliced prefill + native window_size=512 SDPA	KV max diff 0.045	tok/s	2434.5	2498.0	1.026x	KEEP	Preserves 24-layer lazy skip; saves ~43 ms/prompt
+S1	Secondary B=1/B=10/16	Exact 19,887-token Compact LM Head (101.8 MB vs 1,445 MB)	256/256 exact; LFC r=1.0	tok/s	59.3 / 342.5 / 494.0	66.9 / 386.2 / 572.0 (685.8 B=32)	1.13-1.16x (+12.7-18.8x vs stock)	OPT-IN	Includes 160 base-vocab genes; 0.0 Stage-2 diff
+S2	Secondary B=1	Selective Q8 MLP (group_size=64) + S1 Compact + L=2	10x cons r=0.994-0.995	tok/s (B=1 L=2)	32.68 (stock B=1)	76.39 (88.34 w/ S1)	2.34x (2.70x w/ S1)	OPT-IN (B=1)	At B=10 lossless BF16 (271) beats Q8-MLP (227) by +20%!

@@ -1,0 +1,23 @@
+{
+  "power": "Now drawing from 'AC Power'",
+  "bf16_seed_floor_panobinostat_tahoe": {
+    "lfc_pearson_seed42_vs_999": 0.99107,
+    "residual_pearson_seed42_vs_999": 0.975511,
+    "bf16_b10_l2_e2e_tps": 271.4
+  },
+  "bf16_seed_floor_myc_kd_k562": {
+    "lfc_pearson_seed42_vs_999": 0.995233,
+    "residual_pearson_seed42_vs_999": 0.775432,
+    "bf16_b10_l2_e2e_tps": 257.2
+  },
+  "s2_q8_consensus_panobinostat_tahoe": {
+    "lfc_pearson_vs_bf16": 0.994092,
+    "residual_pearson_vs_bf16": 0.983488,
+    "q8_b10_l2_e2e_tps": 226.9
+  },
+  "s2_q8_consensus_myc_kd_k562": {
+    "lfc_pearson_vs_bf16": 0.995132,
+    "residual_pearson_vs_bf16": 0.761407,
+    "q8_b10_l2_e2e_tps": 214.4
+  }
+}
